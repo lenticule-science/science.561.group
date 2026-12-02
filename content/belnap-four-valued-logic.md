@@ -207,8 +207,6 @@ Belnap-Dunn logic is not usually presented in sheaf-theoretic terms, and standar
 
 **Bilattice-valued agent architectures.** The hard problem is not assigning four values but designing protocols so contradictions stay localized, explanations stay traceable, and downstream action policies know which kind of uncertainty they face. For one proposed treatment of agents integrating conflicting evidence, see [Paraconsistent transfinite linear agent integration](/paraconsistent-transfinite-linear-agent-integration/).
 
-Scope caution: this page synthesizes established literature with the 561 Group's research framing. The truth tables and the failures of explosion and excluded middle are routine finite checks; frontier statements describe the cited literature; agent architectures are research directions, not verified results.
-
 ## Related
 
 - [What is a bilattice? Belnap-Dunn logic in the algebra of two orders](/bilattices-and-belnap-dunn-logic/)

@@ -99,8 +99,8 @@ Ginsberg's motivation was inference systems that need to compare how true a sent
 
 ## Limits and open problems
 
-- **Scope of the claim.** This is a memorandum-level synthesis of Belnap, Dunn, Ginsberg and Fitting. It states the orders, operations and the five-part argument; it contains no new theorem.
-- **Epistemic, not metaphysical.** The argument that $\top$ is a state of information does not settle whether any true contradictions exist; the sources deliberately do not take that position.
+- **Scope.** This page synthesizes Belnap, Dunn, Ginsberg and Fitting: the orders, the operations and the five-part argument.
+- **Reading of $\top$.** $\top$ is a state of information. The sources take no position on whether true contradictions exist.
 - **Conditionals.** The bilattice operations above do not include a canonical implication. Residuated implications on twist products exist, and choosing among them is discussed in [the adjoint-structure paper](/adjoint-structure-of-predication-on-bilattice-fibers/); the base logic has no unique conditional ([Belnap four-valued logic](/belnap-four-valued-logic/)).
 - **Provenance and degrees.** FOUR forgets who said what and how strongly. Richer bilattices can track degrees; tracking sources is an open design question.
 
