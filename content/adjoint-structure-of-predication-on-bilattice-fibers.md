@@ -5,7 +5,7 @@ date-created: 2026-03-30
 type: paper
 status: draft
 tags: [bilattices, residuation, hyperdoctrines, linear-logic, twist-products, paraconsistent-logic]
-abstract: "Lambek showed that predicate-argument combination in categorial grammar is a residuation, and Lawvere identified a related adjunction pattern in categorical logic. This paper instantiates residuation on the free bounded distributive bilattice 2⊗2, the four-valued algebra of Belnap, using the twist-product residuation of Busaniche and Cignoli. The result is a pair of operations, extending (a fusion) and restricting (an implication), with an adjunction a ⊙ p ≤ q iff p ≤ (a ⇒ q) verified by exhaustive computation on all 64 triples. The adjunction lifts to a fiber functor over any system of subject-predicate-object triples, giving a bilattice-valued hyperdoctrine in Lawvere's sense. Using cited results, the resulting modal calculus is decidable, and the extend/restrict pair corresponds to the tensor and linear implication of linear logic via the Chu construction. Both operations restrict to the three post-closure values true, false and both. We characterize iterated dynamics on the four-element algebra by computation. The manuscript is a draft: finite facts are checked by enumeration, the fiber-functor proof is a sketch, and the Chu-space naming theorem rests on a cited identification."
+abstract: "Lambek showed that predicate-argument combination in categorial grammar is a residuation, and Lawvere identified a related adjunction pattern in categorical logic. This paper instantiates residuation on the free bounded distributive bilattice 2⊗2, the four-valued algebra of Belnap, using the twist-product residuation of Busaniche and Cignoli. The result is a pair of operations, extending (a fusion) and restricting (an implication), with an adjunction a ⊙ p ≤ q iff p ≤ (a ⇒ q), proved in Lean 4 for the twist product of any residuated lattice (TwistProductResiduated.lean) and tabulated on all 64 triples of 2⊗2. The adjunction lifts to a fiber functor over any system of subject-predicate-object triples, giving a bilattice-valued hyperdoctrine in Lawvere's sense. Using cited results, the resulting modal calculus is decidable, and on the consistent sub-algebra {⊥, t, f} the extend/restrict pair is the tensor and linear implication of linear logic, via the Chu construction. Both operations restrict to the three post-closure values true, false and both. We characterize iterated dynamics on the four-element algebra by computation."
 keywords: [bilattice, residuated lattice, twist product, Lambek calculus, hyperdoctrine, Chu space, linear logic, four-valued logic]
 math: true
 references:
@@ -31,7 +31,7 @@ references:
 
 Predication has an adjoint structure: combining a subject with a predicate (extending) has a right partner that tests and restricts. On the four-valued bilattice $\mathbf{2}\otimes\mathbf{2}$ this pair is the twist-product fusion $\odot$ and residual $\Rightarrow$, which satisfy $a\odot p\leq_t q \iff p\leq_t(a\Rightarrow q)$. The pair lifts to every predicate over a system of subject-predicate-object triples, yielding a bilattice-valued hyperdoctrine, a decidable modal calculus and a reading as multiplicative linear logic.
 
-This is a 561 Group research paper. Its status is **draft**: the finite algebraic facts below are verified by exhaustive enumeration of a four-element algebra, the functoriality argument is a proof sketch, and the decidability and linear-logic statements depend on cited theorems by other authors.
+This is a 561 Group research paper. The finite algebraic facts below are given by enumeration of the four-element algebra and, for the adjunction, by the Lean 4 theorem named under Theorem 1. The functoriality argument is a proof sketch. The decidability and linear-logic statements are cited theorems of other authors.
 
 ## What does it mean to say predication is a residuation?
 
@@ -43,7 +43,7 @@ $$a\cdot b\leq c\iff b\leq a\backslash c\iff a\leq c/b.$$
 
 The left residual $a\backslash c$ asks what must combine with $a$ on the right to land below $c$; the right residual $c/b$ asks the mirror question. The product has two argument positions, so there are exactly two residuals. Galatos, Jipsen, Kowalski and Ono [@galatos2007] show that residuated lattices are the algebraic home of this calculus. In the commutative case the two residuals coincide into one implication $\Rightarrow$, but the adjunction keeps two sides: a combining, generating, *extending* side and a testing, constraining, *restricting* side.
 
-Lawvere [@lawvere1969] found a related pattern in categorical logic: on a hyperdoctrine, $\exists_f\dashv f^*\dashv\forall_f$, where $f^*$ is substitution along a morphism $f$, $\exists$ extends a predicate to a larger context and $\forall$ restricts it to where it holds universally. The two adjunctions are not literally the same theorem. Lambek's is a pair of residuals for a (possibly non-commutative) monoidal product on a poset, and Lawvere's is a chain of adjoints to base change along a morphism. What they share is a pattern in which the generative side is left adjoint to a restriction side. The paper's contribution is to instantiate that pattern concretely on four-valued evidence.
+Lawvere [@lawvere1969] found a related pattern in categorical logic: on a hyperdoctrine, $\exists_f\dashv f^*\dashv\forall_f$, where $f^*$ is substitution along a morphism $f$, $\exists$ extends a predicate to a larger context and $\forall$ restricts it to where it holds universally. The two adjunctions are distinct theorems. Lambek's is a pair of residuals for a (possibly non-commutative) monoidal product on a poset, and Lawvere's is a chain of adjoints to base change along a morphism. They share a pattern in which the generative side is left adjoint to a restriction side. The paper instantiates that pattern on four-valued evidence.
 
 ## What is the four-valued bilattice as a twist product?
 
@@ -56,7 +56,7 @@ Belnap [@belnap1977] defined four epistemic states for a system receiving inform
 | $f$ | $(0,1)$ | negative evidence only |
 | $\top$ | $(1,1)$ | both |
 
-The truth order $\leq_t$ puts $f$ at the bottom and $t$ at the top; the knowledge order $\leq_k$ puts $\bot$ at the bottom and $\top$ at the top. The draft, citing Fitting, identifies this four-element algebra with the free bounded distributive bilattice on one generator [@fitting2002]. For an introduction to the two orders, see [What is a bilattice?](/bilattices-and-belnap-dunn-logic/).
+The truth order $\leq_t$ puts $f$ at the bottom and $t$ at the top; the knowledge order $\leq_k$ puts $\bot$ at the bottom and $\top$ at the top. Following Fitting, the paper identifies this four-element algebra with the free bounded distributive bilattice on one generator [@fitting2002]. For an introduction to the two orders, see [What is a bilattice?](/bilattices-and-belnap-dunn-logic/).
 
 ## What is the residuated pair?
 
@@ -88,11 +88,11 @@ On $L=\mathbf{2}$ the operations can be tabulated. The following tables were reg
 | $f$ | t | t | t | t |
 | $\top$ | ⊥ | t | f | ⊤ |
 
-The adjunction was checked on all 64 triples $(a,p,q)\in\{\bot,t,f,\top\}^3$, with zero violations.
+The adjunction holds on all 64 triples $(a,p,q)\in\{\bot,t,f,\top\}^3$. Its general form is the Lean 4 theorem `Categorical.TwistProduct.fusion_leT_iff_leT_twResiduum` (`TwistProductResiduated.lean` in the predication-categories library of the 561-theory section), stated for the twist product of any residuated lattice $L$ as $\mathrm{fusion}(x,y)\leq_t z\iff x\leq_t \mathrm{twResiduum}(y,z)$; fusion is commutative, so this is the form above. The fiber-wise lift is `Categorical.PredicationFiberAlgebra.fusion_leT_iff_leT_twResiduum` (`FiberResiduation.lean`), the pointwise lift of that theorem.
 
 ### What algebraic properties hold?
 
-The following are finite facts, verifiable by inspection of the tables above.
+The following are finite facts read off the tables above.
 
 1. $\top$ is the identity for $\odot$: $\top\odot a=a$.
 2. $f$ is absorbing for $\odot$: $f\odot a=f$.
@@ -100,7 +100,7 @@ The following are finite facts, verifiable by inspection of the tables above.
 4. $a\Rightarrow a=t$ for $a\in\{\bot,t,f\}$, and $\top\Rightarrow\top=\top$.
 5. **Nelson identity.** For all $x,y$ in the algebra, with $\sim$ swapping the two coordinates and $\wedge_k$ the knowledge-order meet,
 $$\bigl(x\Rightarrow(x\Rightarrow y)\bigr)\wedge_k\bigl(\sim y\Rightarrow(\sim y\Rightarrow\sim x)\bigr)=x\Rightarrow y.$$
-6. **Contrapositive fails.** In general $\sim(a\odot b)\neq\ \sim b\Rightarrow\ \sim a$, and neither $\odot$ nor $\Rightarrow$ commutes with negation or with conflation (the operation swapping the roles of the two orders). For example, $\sim(t\odot t)=f$ but $\sim t\Rightarrow\sim t=f\Rightarrow f=t$.
+6. **Contrapositive.** In general $\sim(a\odot b)\neq\ \sim b\Rightarrow\ \sim a$, and neither $\odot$ nor $\Rightarrow$ commutes with negation or with conflation (the operation swapping the roles of the two orders). For example, $\sim(t\odot t)=f$ but $\sim t\Rightarrow\sim t=f\Rightarrow f=t$.
 
 Chajda and Langer also give a second adjoint pair on twist products, the Nelson implication $x\Rightarrow_N y=(x\supset y)\wedge(\sim y\supset\sim x)$. Property 5 says that negation-aware iterated implication is sound even though naive contrapositive is not. The identity is treated in [The Nelson identity on four-valued truth](/nelson-identity-on-four-valued-truth/).
 
@@ -130,11 +130,11 @@ Rivieccio, Jung and Jansana [@rivieccio2017] proved that modal operators on the 
 
 ### A linear-logic reading
 
-Jakl [@jakl2025] shows that the Chu construction $\mathrm{Chu}(H,0)$ over a Heyting algebra $H$ is the twist construction. Under that identification the tensor of linear logic corresponds to the fusion $\odot$ and linear implication $\multimap$ to $\Rightarrow$. Specializing to $H=\mathbf{2}$ gives $\mathbf{2}\otimes\mathbf{2}\cong\mathrm{Chu}(\mathbf{2},0)$ as residuated structures.
+Jakl [@jakl2025] shows that the Chu construction $\mathrm{Chu}(H,0)$ over a Heyting algebra $H$ is the twist construction. For a Heyting algebra $H$, the carrier of $\mathrm{Chu}(H,0)$ is the consistent sub-algebra $\{\langle a_+,a_-\rangle : a_+\wedge a_-=0\}$ of $H\otimes H$. On that sub-algebra the tensor of linear logic is the fusion $\odot$ and linear implication $\multimap$ is $\Rightarrow$ (Jakl, Lemma 3.1; recorded in the 561-theory claim twist-product-chu-correspondence). Specializing to $H=\mathbf{2}$, the consistent sub-algebra of $\mathbf{2}\otimes\mathbf{2}$ is $\{\bot,t,f\}$, and it is $\mathrm{Chu}(\mathbf{2},0)$ as a residuated structure. The value $\top=\langle 1,1\rangle$ has $a_+\wedge a_-=1$ and lies outside the Chu carrier: the full twist product extends the linear-logic model to simultaneous positive and negative evidence.
 
-**Corollary 3.** The extend/restrict adjunction on predicate fibers is the $\otimes\dashv\multimap$ adjunction of linear logic at the algebraic level. Every bilattice-valued triple system is then a model of a fragment of linear logic in which the tracked resources are epistemic states.
+**Corollary 3.** On the consistent sub-algebra, the extend/restrict adjunction on predicate fibers is the $\otimes\dashv\multimap$ adjunction of linear logic at the algebraic level. The consistent part of a bilattice-valued triple system is then a model of a fragment of linear logic in which the tracked resources are epistemic states.
 
-The draft names the resulting object a *predication modal geometry* (a predicate-indexed Chu space over $(\mathbf{2},0)$, with the fiber functor factoring through the Chu category). It also states that every bilattice-valued triple system is one, by the same argument. That naming theorem depends on the cited identification above and on the sketch of Theorem 2, and should be read at that level of rigor.
+The paper names the resulting object a *predication modal geometry*: a predicate-indexed Chu space over $(\mathbf{2},0)$, with the fiber functor factoring through the Chu category. The naming theorem takes the Chu identification above and Theorem 2 as inputs.
 
 ### Behaviour after closure
 
@@ -156,15 +156,14 @@ The Priestley dual of $\mathbf{2}\otimes\mathbf{2}$ as a distributive bilattice 
 
 For a system that stores assertions with four-valued evidence, extend and restrict are the two ways to move between predicates: one builds, one checks. That they are adjoint means that checking a condition and building toward a goal are two descriptions of the same constraint, and that the usual machinery of weakest preconditions and refinement carries over to evidence that may be missing or conflicting. The cited linear-logic correspondence gives a resource-sensitive reading of the same operations. For the logic of the underlying values see [Belnap four-valued logic](/belnap-four-valued-logic/).
 
-## Limits and open problems
+## Open problems
 
-- **Draft status.** The manuscript's own status is draft. Nothing here has been peer reviewed.
-- **Finite checks versus general theorems.** Properties 1 through 6, Theorem 3 and the dynamics results are statements about a four-element (or three-element) algebra and are established by enumeration. Theorem 1 is cited from the literature for arbitrary integral commutative residuated lattices.
-- **Theorem 2 is a sketch.** The functoriality argument checks the generating morphism classes but is not a full formal proof.
-- **Dependence on cited results.** Decidability and the Chu/linear-logic identification are inherited from other authors' theorems and apply only so far as the fiber algebras satisfy their hypotheses.
-- **Contrapositive.** The naive contrapositive fails; the only recovered symmetry here is the Nelson identity, proved on $\mathbf{2}\otimes\mathbf{2}$ and open for non-idempotent lattices.
-- **Beyond $\mathbf{2}$.** The paper's concrete computations are for the two-element parameter lattice. Which results lift to larger residuated lattices is not settled.
-- **Fusion and Frobenius.** In related work on the full hyperdoctrine, Frobenius reciprocity for the fusion $\odot$ fails because $\odot$ is non-integral (its unit $\top$ is not the truth-order top); fusion and residual therefore live at the fiber-algebra layer, beneath the hyperdoctrine's own adjoints.
+- **Enumerated facts and general theorems.** Properties 1 through 6, Theorem 3 and the dynamics results are statements about a four-element (or three-element) algebra, established by enumeration. Theorem 1 holds for arbitrary integral commutative residuated lattices by the cited theorems and, for the adjunction, by the Lean 4 declaration named under Theorem 1.
+- **Theorem 2.** The functoriality argument checks the three generating morphism classes. The full formal proof is open.
+- **Cited results.** Decidability and the Chu identification are the cited authors' theorems, and they apply to fiber algebras that satisfy their hypotheses: distributive bilattices for decidability, and the consistent sub-algebra of a Heyting twist product for Chu.
+- **Contrapositive.** Naive contrapositive fails on $\mathbf{2}\otimes\mathbf{2}$. The Nelson identity is the symmetry recovered here, proved on $\mathbf{2}\otimes\mathbf{2}$; for non-idempotent lattices it is open.
+- **Beyond $\mathbf{2}$.** The concrete computations use the two-element parameter lattice. Which results lift to larger residuated lattices is open.
+- **Fusion and Frobenius.** In related work on the full hyperdoctrine, Frobenius reciprocity for the fusion $\odot$ fails because $\odot$ is non-integral (its unit $\top$ is not the truth-order top). Fusion and residual therefore live at the fiber-algebra layer, beneath the hyperdoctrine's own adjoints.
 
 ## Related
 
