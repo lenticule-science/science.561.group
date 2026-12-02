@@ -117,6 +117,6 @@ Return to the [relational physics guide](/relational-physics/) for the larger pr
 - **Distinct gravitational comparison:** Ryu and Takayanagi (2006), [Holographic derivation of entanglement entropy from AdS/CFT](https://arxiv.org/abs/hep-th/0603001), *Physical Review Letters* 96, 181602.
 - **Public finite reproduction:** [relational-examples.py](https://github.com/lenticule-science/science.561.group/blob/main/examples/relational-examples.py) enumerates all four states, both readouts, the reconstruction criterion and the two probability examples. It reports a mathematical illustration, not hardware thermometry or experimental data.
 
-*Research status:* finite mathematical exposition and external scientific comparison, prepared with AI assistance. No device, thermal experiment, physical horizon or new holographic duality is asserted.
+*Research basis:* finite mathematical exposition and external scientific comparison, prepared with AI assistance.
 
 *Reuse terms:* no additional reuse license is granted by this page. Cited works and linked source repositories retain their own terms.

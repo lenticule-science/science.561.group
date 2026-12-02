@@ -87,7 +87,7 @@ The figures quoted for the library are about 275 Lean files and 3,983 theorems. 
 - **Not all checks pass.** The package's own notes record two audits as known-failing: surface consistency (documentation references that do not resolve against the compiled declaration catalog) and the local blueprint audit (inconsistencies in the claim graph, including frontier nodes marked unproved whose Lean side is already proved). The notes treat their output as a work queue. The Lean build and gate described above are a separate matter from these documentation audits.
 - **No continuous integration.** The notes state that no CI is configured for the checkout; verification is run locally.
 - **The remaining `sorry`.** See above; the frontier is visible and counted.
-- **Independent review.** We know of no external replication or review of the formalization. Machine-checking establishes that a proof follows from the stated definitions; it does not establish that the definitions capture an intended meaning, or that the framing is philosophically adequate.
+- **Independent review.** The formalization has no external replication or review. Machine-checking establishes that a proof follows from the stated definitions; whether the definitions capture an intended meaning, and whether the framing is philosophically adequate, are questions for the reader of the definitions.
 - **Source availability.** The repository is private. Readers outside the authorized group cannot currently inspect the source, so this article is a description and not an invitation to verify.
 
 ## How does it connect to Lenticule Science's logic publications?

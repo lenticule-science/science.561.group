@@ -134,6 +134,6 @@ Continue with [information at a boundary](/information-boundaries-and-physical-r
 - **Dimension estimator:** Reid (2003), [Manifold dimension of a causal set: Tests in conformally flat spacetimes](https://arxiv.org/abs/gr-qc/0207103), *Physical Review D* 67, 024034, especially equation (5) and the multi-scale comparison of estimators.
 - **Public finite reproduction:** [relational-examples.py](https://github.com/lenticule-science/science.561.group/blob/main/examples/relational-examples.py) enumerates the stated orders, interval relations, refusal case and dimension-statistic counterexample. It is a transparent teaching calculation, not a replacement for Metrologic's production implementation or a fresh native proof audit.
 
-*Research status:* existing mathematical construction and finite argument, with independently executable teaching examples. The physical interpretation remains conditional on additional observations and models. Prepared with AI assistance; no new physical experiment or external peer review is claimed.
+*Research basis:* an existing mathematical construction and finite argument, with independently executable teaching examples. The physical interpretation is conditional on additional observations and models. Prepared with AI assistance.
 
 *Reuse terms:* no additional reuse license is granted by this page. Cited works and linked source repositories retain their own terms.

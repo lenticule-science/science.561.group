@@ -47,7 +47,7 @@ Suppose two histories, h₁ and h₂, give an observer the same presentation und
 
 **P(h₁) = P(h₂).**
 
-That equality tells us something real about the observation. It does not establish that the histories are identical, nor that every subsequent question will treat them alike.
+That equality records that the observation P identifies h₁ and h₂. Identity of the histories is a separate relation, and a later question can separate them.
 
 Consider a research record that was never entered and one that was entered and later withdrawn. A particular database view can show an empty field in both cases. Yet an authorized auditor may be able to examine a withdrawal witness in the second and none in the first. An unavailable witness could also mean the auditor lacks access, rather than that no witness exists.
 
