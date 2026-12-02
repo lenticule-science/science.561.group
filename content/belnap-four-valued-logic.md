@@ -17,12 +17,12 @@ references:
   kleene1952: { type: book, title: "Introduction to Metamathematics", author: [{family: Kleene, given: Stephen Cole}], issued: {date-parts: [[1952]]}, publisher: "D. Van Nostrand" }
   ginsberg1988: { type: article-journal, title: "Multivalued logics: a uniform approach to reasoning in artificial intelligence", author: [{family: Ginsberg, given: Matthew L.}], issued: {date-parts: [[1988]]}, container-title: "Computational Intelligence", volume: "4", issue: "3", page: "265-316", DOI: "10.1111/j.1467-8640.1988.tb00280.x" }
   fitting1991: { type: article-journal, title: "Bilattices and the semantics of logic programming", author: [{family: Fitting, given: Melvin}], issued: {date-parts: [[1991]]}, container-title: "Journal of Logic Programming", volume: "11", issue: "1-2", page: "91-116", DOI: "10.1016/0743-1066(91)90014-G" }
-  arieliavron1996: { type: article-journal, title: "Reasoning with logical bilattices", author: [{family: Arieli, given: Ofer}, {family: Avron, given: Arnon}], issued: {date-parts: [[1996]]}, container-title: "Journal of Logic, Language and Information", volume: "5", issue: "1", page: "25-63", DOI: "10.1007/BF00159338" }
+  arieliavron1996: { type: article-journal, title: "Reasoning with logical bilattices", author: [{family: Arieli, given: Ofer}, {family: Avron, given: Arnon}], issued: {date-parts: [[1996]]}, container-title: "Journal of Logic, Language and Information", volume: "5", issue: "1", page: "25-63", DOI: "10.1007/BF00215626" }
   arieliavron1998: { type: article-journal, title: "The value of the four values", author: [{family: Arieli, given: Ofer}, {family: Avron, given: Arnon}], issued: {date-parts: [[1998]]}, container-title: "Artificial Intelligence", volume: "102", issue: "1", page: "97-141", DOI: "10.1016/S0004-3702(98)00032-0" }
-  bimbodunn2001: { type: article-journal, title: "Four-valued logic", author: [{family: Bimbó, given: Katalin}, {family: Dunn, given: J. Michael}], issued: {date-parts: [[2001]]}, container-title: "Notre Dame Journal of Formal Logic", volume: "42", issue: "3", page: "171-192", DOI: "10.1305/ndjfl/1038949580" }
+  bimbodunn2001: { type: article-journal, title: "Four-valued logic", author: [{family: Bimbó, given: Katalin}, {family: Dunn, given: J. Michael}], issued: {date-parts: [[2001]]}, container-title: "Notre Dame Journal of Formal Logic", volume: "42", issue: "3", page: "171-192", DOI: "10.1305/ndjfl/1063372199" }
   omoriwansing2017: { type: article-journal, title: "40 years of FDE: an introductory overview", author: [{family: Omori, given: Hitoshi}, {family: Wansing, given: Heinrich}], issued: {date-parts: [[2017]]}, container-title: "Studia Logica", volume: "105", page: "1021-1049", DOI: "10.1007/s11225-017-9748-6" }
-  prenosil2023: { type: article-journal, title: "The lattice of super-Belnap logics", author: [{family: Přenosil, given: Adam}], issued: {date-parts: [[2023]]}, container-title: "The Review of Symbolic Logic", volume: "16", issue: "1", page: "114-163", DOI: "10.1017/S1755020321000156" }
-  jakl2025: { type: article, title: "Four imprints of Belnap's useful four-valued logic in computer science", author: [{family: Jakl, given: Tomáš}], issued: {date-parts: [[2025]]}, container-title: "arXiv", number: "2503.20679" }
+  prenosil2023: { type: article-journal, title: "The lattice of super-Belnap logics", author: [{family: Přenosil, given: Adam}], issued: {date-parts: [[2023]]}, container-title: "The Review of Symbolic Logic", volume: "16", issue: "1", page: "114-163", DOI: "10.1017/S1755020321000204" }
+  jakl2025: { type: article, title: "Four imprints of Belnap's useful four-valued logic in computer science", author: [{family: Jakl, given: Tomáš}], issued: {date-parts: [[2025]]}, container-title: "arXiv", number: "2503.20679", URL: "https://arxiv.org/abs/2503.20679" }
 ---
 
 # Belnap Four-Valued Logic: Reasoning with Gaps and Gluts
@@ -73,6 +73,8 @@ The two diamonds are the same shape with extremes and middles exchanged. A glut 
 
 Classical logic has one dimension, truth. Belnap's logic has at least two, and most of its confusions come from mixing them.
 
+Recomputed with `python3 -I` from the subset representation ($\mathbf{f}=\{F\}$, $\mathbf{n}=\varnothing$, $\mathbf{b}=\{T,F\}$, $\mathbf{t}=\{T\}$; truth order: $x\leq_t y$ iff ($T\in x\Rightarrow T\in y$) and ($F\in y\Rightarrow F\in x$); information order: inclusion): the comparable pairs of $\leq_t$ are $\mathbf{f}<\mathbf{n}<\mathbf{t}$, $\mathbf{f}<\mathbf{b}<\mathbf{t}$ with $\mathbf{n},\mathbf{b}$ incomparable, and those of $\leq_k$ are $\mathbf{n}<\mathbf{t}<\mathbf{b}$, $\mathbf{n}<\mathbf{f}<\mathbf{b}$ with $\mathbf{t},\mathbf{f}$ incomparable, as stated above; negation is an involution that reverses $\leq_t$ and preserves $\leq_k$ on all 16 pairs.
+
 ## How are the connectives defined?
 
 ### Derivation from independent clauses
@@ -107,11 +109,13 @@ Conjunction is the meet and disjunction the join in the truth order. The tables 
 | $\mathbf{b}$ | b | t | b | t |
 | $\mathbf{t}$ | t | t | t | t |
 
+Both tables, and the negation values above, were recomputed with `python3 -I` from the independent clauses of the previous subsection and equal the printed tables entry by entry; the computed $\wedge$ is the meet and the computed $\vee$ the join of $\leq_t$ on all 16 pairs.
+
 The two surprising entries are $\mathbf{n}\wedge\mathbf{b}=\mathbf{f}$ and $\mathbf{n}\vee\mathbf{b}=\mathbf{t}$. They follow from the truth lattice: the two incomparable middles meet at the bottom and join at the top. They are also where newcomers most often confuse the two orders, because in the information order $\mathbf{n}$ and $\mathbf{b}$ are bottom and top.
 
 ### Two more operations on the information order
 
-The same four-element set carries meet and join for $\leq_k$, written $\otimes$ and $\oplus$. In set terms $x \otimes y = x \cap y$ and $x \oplus y = x \cup y$. So $\mathbf{t}\oplus\mathbf{f}=\mathbf{b}$ and $\mathbf{t}\otimes\mathbf{f}=\mathbf{n}$. These are two different policies for combining reports: $\oplus$ means "pool everything we were told", and $\otimes$ means "keep only what the sources agree on". A data-fusion system might accumulate with $\oplus$ when ingesting and publish with $\otimes$ when it wants a conservative answer. The structure with both pairs of operations is a *bilattice*; see [What is a bilattice?](/bilattices-and-belnap-dunn-logic/).
+The same four-element set carries meet and join for $\leq_k$, written $\otimes$ and $\oplus$. In set terms $x \otimes y = x \cap y$ and $x \oplus y = x \cup y$. So $\mathbf{t}\oplus\mathbf{f}=\mathbf{b}$ and $\mathbf{t}\otimes\mathbf{f}=\mathbf{n}$ (recomputed with `python3 -I`; $\cap$ and $\cup$ are the meet and join of $\leq_k$ on all 16 pairs). These are two different policies for combining reports: $\oplus$ means "pool everything we were told", and $\otimes$ means "keep only what the sources agree on". A data-fusion system might accumulate with $\oplus$ when ingesting and publish with $\otimes$ when it wants a conservative answer. The structure with both pairs of operations is a *bilattice*; see [What is a bilattice?](/bilattices-and-belnap-dunn-logic/).
 
 ## How does the logic stay useful under contradiction?
 
@@ -137,7 +141,7 @@ This is paracompleteness: a gap does not automatically close itself. FDE is ther
 
 ### What still holds
 
-FDE is not anarchic. Conjunction elimination ($A\wedge B\vdash A$), disjunction introduction ($A\vdash A\vee B$), double negation ($\neg\neg A\equiv A$) and the negation-duality laws ($\neg(A\wedge B)\equiv\neg A\vee\neg B$, $\neg(A\vee B)\equiv\neg A\wedge\neg B$) all remain valid. What fails are the patterns that depend on exhaustiveness, exclusivity or irrelevant explosion. The logic removes three structural assumptions: that every sentence is true or false, that none is both, and that contradiction entails everything.
+FDE is not anarchic. Conjunction elimination ($A\wedge B\vdash A$), disjunction introduction ($A\vdash A\vee B$), double negation ($\neg\neg A\equiv A$) and the negation-duality laws ($\neg(A\wedge B)\equiv\neg A\vee\neg B$, $\neg(A\vee B)\equiv\neg A\wedge\neg B$) all remain valid. What fails are the patterns that depend on exhaustiveness, exclusivity or irrelevant explosion. The logic removes three structural assumptions: that every sentence is true or false, that none is both, and that contradiction entails everything. The validities of this paragraph, the countermodels $p=\mathbf{b},q=\mathbf{f}$ (premises $p,\neg p$ designated, $q$ not) and $p=\mathbf{n}$ ($p\vee\neg p=\mathbf{n}$, not designated), and the worked example below were checked with `python3 -I` over all values: $A\wedge B\vdash A$, $A\vdash A\vee B$, $\neg\neg A=A$ and both De Morgan laws hold on all 16 pairs; $r\wedge c=\mathbf{f}$ and $r\vee c=\mathbf{t}$ for $r=\mathbf{b}$, $c=\mathbf{n}$. The same computation shows disjunctive syllogism ($p,\neg p\vee q\vdash q$) failing at $(p,q)=(\mathbf{b},\mathbf{f})$ and $(\mathbf{b},\mathbf{n})$, and the sets $\{\mathbf{f},\mathbf{n},\mathbf{t}\}$ (Kleene's strong tables) and $\{\mathbf{f},\mathbf{b},\mathbf{t}\}$ (Priest's LP tables) each closed under $\wedge$, $\vee$ and $\neg$, as the comparison with Kleene and Priest below takes them.
 
 ## Why would a machine need four values instead of two or three?
 
@@ -189,7 +193,7 @@ Several research directions enrich the four-valued core. The paper's survey, whi
 - **First-order, free and modal extensions**, motivated by databases that evolve as new individuals and names enter, and by the observation that "knowing that" and "not knowing whether" need finer operators when information is partial and conflicting.
 - **Evidential and probabilistic extensions**, such as belief functions over Belnap-Dunn logic and logics that add reliable-information values to the Belnap square. The risk noted is uncontrolled proliferation of values; the proposal is to keep FOUR as the base layer and add typed refinements.
 - **Proof theory**: sequent calculi, tableaux and automated reasoning for FDE and its extensions, since a system needs algorithms for checking consequence and isolating contradictions, not only semantics.
-- **Computer-science imprints.** Jakl's survey [@jakl2025] identifies Belnap-like structure, via twist-product representations of bilattices, in d-frames, Chu-space models of linear logic, blame calculi and LVars (lattice-based variables for deterministic parallel programming). The recurring shape is paired polarities and monotone accumulation of information.
+- **Computer-science imprints.** Jakl's survey [@jakl2025] (arXiv:2503.20679, version 1 of 26 March 2025) reviews four areas of theoretical computer science that share technical or philosophical ideas with Belnap's four-valued logic: d-frames, linear logic (through the Chu construction), the Blame Calculus and LVars (lattice-based variables for deterministic parallel programming). The study of d-frames acknowledges the Belnap-Dunn inspiration openly; the connections to linear logic, the Blame Calculus and LVars are made in the survey, and its author argues that three of the four connections run through the twist-product representation of bilattices. The recurring shape is paired polarities and monotone accumulation of information.
 
 ### A sheaf-like reading
 
